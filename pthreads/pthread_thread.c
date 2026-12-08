@@ -345,12 +345,14 @@ int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void* (*start)
 			// file, so dos must not close it. ApolloOS, told to close it, never freed the
 			// ended process (stack and all, 1 MB per thread with VCMI) until reboot.
 			NP_CloseInput, FALSE,
-#endif
-#if defined(__AMIGA__) && defined(__baserel__)
+
+  #if defined(__baserel__)
 			NP_Input, (IPTR) inf,
-#elif defined(__AMIGA__)
+  #else  // !__baserel__
 			NP_Input, (IPTR) threadnew,
-#else
+  #endif  // __baserel__
+
+#else  // !__AMIGA__
 		NP_UserData, threadnew,
 #endif
 			NP_Name, (IPTR) name, TAG_DONE);
