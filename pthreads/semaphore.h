@@ -39,7 +39,7 @@
 
 struct sema
 {
-	struct Node node;
+	struct __OpaqueNode node;
 	int value;
 	int waiters_count;
 	pthread_mutex_t lock;
