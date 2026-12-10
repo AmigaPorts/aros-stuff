@@ -76,7 +76,7 @@ $(2):
 	@mkdir -p $$@
 	$$(Q)$$(MAKE) $$(SUBMAKE_FLAGS) one kind=$$@ flags="$(3)" CFLAGS="$$(CFLAGS)"
 check_$(subst /,_,$(2)):
-	$$(Q)$$(MAKE) $$(SUBMAKE_FLAGS) check_one kind=$(2) flags="$(3)"
+	$$(Q)$$(MAKE) $$(SUBMAKE_FLAGS) check_one kind=$(2) flags="$(3)" CFLAGS="$$(CFLAGS)"
 install_$(subst /,_,$(2)):
 	$$(Q)$$(MAKE) $$(SUBMAKE_FLAGS) install_one kind=$(2) to="$(if $(filter .,$(1)),,$(1)/)"
 endef
