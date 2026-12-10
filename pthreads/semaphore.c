@@ -98,8 +98,8 @@ sem_t *sem_open(const char *name, int oflag, mode_t mode, unsigned int value)
 			ReleaseSemaphore(&sema_sem);
 			return SEM_FAILED;
 		}
-		sem->node.ln_Name = (char *) (sem + 1);
-		strcpy(sem->node.ln_Name, name);
+		sem->node.n = (char *) (sem + 1);
+		strcpy(sem->node.n, name);
 		AddTail(&semaphores, (struct Node *)sem);
 	}
 	ReleaseSemaphore(&sema_sem);
