@@ -110,6 +110,9 @@ check_one:
 	$(quiet) "  LD      $(kind)/tests/nlstress"
 	$(Q)$(CC) $(flags) -mcrt=newlib -O2 -Wall -I$(root) \
 		$(root)/tests/nlstress.c -L$(kind) -lpthread -o $(kind)/tests/nlstress
+	$(quiet) "  LD      $(kind)/tests/regparm"
+	$(Q)$(CC) $(flags) -mcrt=nix20 -O2 -Wall -mregparm -Werror=callconv-mismatch -I$(root) \
+		$(root)/tests/regparm.c -L$(kind) -lpthread -o $(kind)/tests/regparm
 	$(quiet) "  LD      $(kind)/tests/tlskeys-{0,1,2}"
 	$(Q)for mode in 0 1 2; do \
 		$(CC) $(flags) -mcrt=nix20 -O2 -Wall -I$(root) \
@@ -132,7 +135,7 @@ check_one:
 # which takes a gcc with a thread model: with the single one, emutls keeps
 # one copy for the whole program.
 THREAD_MODEL := $(shell $(CC) -v 2>&1 | sed -n 's/^Thread model: //p')
-RUN_TESTS = joinsig names condtime pmin foreign nlstress tlskeys-0 tlskeys-1 tlskeys-2 \
+RUN_TESTS = joinsig names condtime pmin foreign nlstress regparm tlskeys-0 tlskeys-1 tlskeys-2 \
 	$(if $(filter-out single,$(THREAD_MODEL)),c-tls c-tls-newlib)
 RUN_CXX_TESTS = t3race t3w_warm
 SIM_CPU = $(if $(filter -m680%,$(flags)),--cpu 68020)

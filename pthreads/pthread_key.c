@@ -28,7 +28,7 @@
 // Thread specific data functions
 //
 
-int pthread_key_create(pthread_key_t *key, void (*destructor)(void*)) {
+int pthread_key_create(pthread_key_t *key, void (PTHREAD_API *destructor)(void*)) {
 	TLSKey *tls;
 	int i;
 

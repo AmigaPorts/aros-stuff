@@ -52,16 +52,16 @@ typedef struct sema sem_t;
 extern "C" {
 #endif
 
-int sem_init(sem_t *sem, int pshared, unsigned int value);
-int sem_destroy(sem_t *sem);
-int sem_trywait(sem_t *sem);
-int sem_wait(sem_t *sem);
-int sem_timedwait(sem_t *sem, const struct timespec *abstime);
-int sem_post(sem_t *sem);
-sem_t *sem_open(const char *name, int oflag, mode_t mode, unsigned int value);
-int sem_close(sem_t *sem);
-int sem_unlink(const char *name);
-int sem_getvalue(sem_t *sem, int *sval);
+int PTHREAD_API sem_init(sem_t *sem, int pshared, unsigned int value);
+int PTHREAD_API sem_destroy(sem_t *sem);
+int PTHREAD_API sem_trywait(sem_t *sem);
+int PTHREAD_API sem_wait(sem_t *sem);
+int PTHREAD_API sem_timedwait(sem_t *sem, const struct timespec *abstime);
+int PTHREAD_API sem_post(sem_t *sem);
+sem_t * PTHREAD_API sem_open(const char *name, int oflag, mode_t mode, unsigned int value);
+int PTHREAD_API sem_close(sem_t *sem);
+int PTHREAD_API sem_unlink(const char *name);
+int PTHREAD_API sem_getvalue(sem_t *sem, int *sval);
 
 #ifdef  __cplusplus
 }

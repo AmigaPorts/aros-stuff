@@ -23,6 +23,15 @@
 
 #include <time.h>
 
+/* As in pthread.h. */
+#ifndef PTHREAD_API
+	#if defined(__amigaos__) && defined(__GNUC__)
+		#define PTHREAD_API __stdargs
+	#else
+		#define PTHREAD_API
+	#endif
+#endif
+
 #ifndef __AMIGA__
 struct sched_param
 {
@@ -39,14 +48,14 @@ struct sched_param
 extern "C" {
 #endif
 
-int sched_get_priority_max(int);
-int sched_get_priority_min(int);
+int PTHREAD_API sched_get_priority_max(int);
+int PTHREAD_API sched_get_priority_min(int);
 //int sched_getparam(pid_t, struct sched_param *);
 //int sched_getscheduler(pid_t);
 //int sched_rr_get_interval(pid_t, struct timespec *);
 //int sched_setparam(pid_t, const struct sched_param *);
 //int sched_setscheduler(pid_t, int, const struct sched_param *);
-int sched_yield(void);
+int PTHREAD_API sched_yield(void);
 
 #ifdef  __cplusplus
 }

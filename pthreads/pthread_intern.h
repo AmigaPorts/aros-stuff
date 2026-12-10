@@ -90,18 +90,18 @@
 //#define USE_ASYNC_CANCEL
 
 typedef struct {
-	void (*destructor)(void*);
+	void (PTHREAD_API *destructor)(void*);
 	short used;
 } TLSKey;
 
 typedef struct {
 	struct MinNode node;
-	void (*routine)(void*);
+	void (PTHREAD_API *routine)(void*);
 	void *arg;
 } CleanupHandler;
 
 typedef struct {
-	void* (*start)(void*);
+	void* (PTHREAD_API *start)(void*);
 	void *arg;
 	struct Task *parent;
 	struct Task *joiner;
