@@ -137,7 +137,7 @@ static void StarterFunc(void) {
 
 	// set a jump point for pthread_exit
 	if (!setjmp(inf->jmp)) {
-		void* (*start)(void*) = inf->start;
+		void* (PTHREAD_API *start)(void*) = inf->start;
 		void *arg = inf->arg;
 		ReleaseSemaphore(&thread_sem);
 
@@ -230,7 +230,7 @@ static void StarterFunc(void) {
 		Signal(joiner, joinmask);
 }
 
-int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void* (*start)(void*), void *arg) {
+int pthread_create(pthread_t *thread, const pthread_attr_t *attr, void* (PTHREAD_API *start)(void*), void *arg) {
 	ThreadInfo *inf;
 	char name[NAMELEN];
 	size_t oldlen;

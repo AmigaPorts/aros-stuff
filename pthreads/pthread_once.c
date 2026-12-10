@@ -31,7 +31,7 @@ static void OnceCleanup(void *arg) {
 	pthread_spin_unlock(&once_control->lock);
 }
 
-int pthread_once(pthread_once_t *once_control, void (*init_routine)(void)) {
+int pthread_once(pthread_once_t *once_control, void (PTHREAD_API *init_routine)(void)) {
 	D(bug("%s(%8lx, %8lx)\n", __FUNCTION__, once_control, init_routine));
 
 	if (once_control == NULL || init_routine == NULL)

@@ -152,7 +152,7 @@ void pthread_exit(void *value_ptr) {
 // Cancellation cleanup
 //
 
-void pthread_cleanup_push(void (*routine)(void*), void *arg) {
+void pthread_cleanup_push(void (PTHREAD_API *routine)(void*), void *arg) {
 	pthread_t thread;
 	ThreadInfo *inf;
 	CleanupHandler *handler;
